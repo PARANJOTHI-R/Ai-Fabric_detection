@@ -84,3 +84,26 @@ baseline_checkpoints/
 !backend/models/*.pt
 !backend/models/*.pth
 !backend/models/*.json
+# V2 raw datasets (download with scripts/download_datasets_v2.py)
+data_expanded_v2/raw/
+data_expanded_v2/yolo_dataset_v2/
+data_expanded_v2/experiments/
+
+# Classifier training dataset (download from Kaggle)
+Fabric Defects Dataset/
+Fabric defects Images/
+
+# V1 datasets (superseded)
+data_prepared_v1/
+data_prepared_v1_revised/
+
+# Root-level duplicate weights & base pretrained weights
+yolov8s.pt
+yolov8n.pt
+fabric_classifier_best.pth
+
+# Colab handoff archives
+fabric_training_*.zip
+
+# Frontend dependencies (npm install regenerates)
+frontend/node_modules/

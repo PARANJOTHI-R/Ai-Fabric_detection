@@ -57,10 +57,10 @@ class InspectionConfig:
     ARBITRATION_HOLE_MIN_RATIO: float = 2.0  # P(hole) must be >= 2x YOLO confidence
 
     # Hole ambiguity resolution (YOLO 'objects' -> 'hole'):
-    # When YOLO detects a single 'objects' flaw with moderate conf, and Classifier has strong hole probability
-    # Resolves domain shift on striped/patterned fabrics where frayed holes resemble foreign surface matter
+    # When YOLO detects 'objects' flaw(s) with confidence <= max threshold, and Classifier has strong hole probability
+    # Resolves scale/domain shift on fabrics where macro/frayed holes visually match YOLO 'objects' features (43%-88% conf)
     ARBITRATION_OBJECTS_TO_HOLE_ENABLED: bool = True
-    ARBITRATION_OBJECTS_TO_HOLE_MAX_YOLO_CONF: float = 0.45
+    ARBITRATION_OBJECTS_TO_HOLE_MAX_YOLO_CONF: float = 0.90
     ARBITRATION_OBJECTS_TO_HOLE_MIN_CLF_PROB: float = 0.55
 
     # Semantic cross-model defect class concordance sets
@@ -81,4 +81,14 @@ class InspectionConfig:
     DIM_MEAN_THRESHOLD: float = 40.0         # Frame is dimly lit
     OVEREXPOSED_MEAN_THRESHOLD: float = 235.0 # Frame is washed out / glare
     BLUR_LAPLACIAN_THRESHOLD: float = 22.0    # Motion blur or defocus
+
+    # ── Spatial Corroboration Guard (Classifier-Only Stain Rule B) ───────────
+    # Feature flag to enable OpenCV spatial corroboration when YOLO=0 and Classifier='stain'
+    CLASSIFIER_STAIN_SPATIAL_GUARD_ENABLED: bool = False  # Default FALSE: safe opt-in
+    STAIN_GUARD_UNIFORM_STD_THRESHOLD: float = 16.0       # Max luminance std for uniform substrate
+    STAIN_GUARD_P99_THRESHOLD: float = 12.0               # Min 99th percentile anomaly to corroborate stain
+    STAIN_GUARD_MAX_ANOMALY_THRESHOLD: float = 42.0       # Min peak anomaly to corroborate stain
+    STAIN_GUARD_MIN_ILLUMINATION: float = 35.0            # Min brightness for conclusive assessment
+    STAIN_GUARD_MAX_ILLUMINATION: float = 230.0           # Max brightness for conclusive assessment
+    STAIN_GUARD_MIN_SHARPNESS: float = 40.0               # Min focus sharpness for conclusive assessment
 

@@ -29,9 +29,12 @@ assert res.status_code == 200
 assert res.json()["status"] == "ok"
 
 # 2. Predict on clean image (defect free)
-clean_path = os.path.join(REPO_ROOT, "Fabric Defects Dataset", "defect free")
-clean_files = os.listdir(clean_path)
-clean_img_path = os.path.join(clean_path, clean_files[0])
+clean_img_path = os.path.join(REPO_ROOT, "training", "test_data", "clean.jpg")
+if not os.path.exists(clean_img_path):
+    clean_path = os.path.join(REPO_ROOT, "Fabric Defects Dataset", "defect free")
+    clean_files = os.listdir(clean_path)
+    clean_img_path = os.path.join(clean_path, clean_files[0])
+
 with open(clean_img_path, "rb") as f:
     res = client.post("/api/predict", files={"file": ("clean.jpg", f, "image/jpeg")})
 data = res.json()
@@ -41,9 +44,20 @@ assert res.status_code == 200
 assert data["quality_status"] == "PASS"
 
 # 3. Predict on defective image (hole)
-hole_path = os.path.join(REPO_ROOT, "Fabric Defects Dataset", "hole")
-hole_files = os.listdir(hole_path)
-hole_img_path = os.path.join(hole_path, hole_files[0])
+hole_candidates = [
+    os.path.join(REPO_ROOT, "dataset", "images", "val", "003_jpg.rf.7f120fb19741a8011c3aab5c414f9e3f.jpg"),
+    os.path.join(REPO_ROOT, "photos", "000_jpg.rf.37110a5377a77cf7b46daac60c0158cd.jpg"),
+]
+hole_img_path = None
+for cand in hole_candidates:
+    if os.path.exists(cand):
+        hole_img_path = cand
+        break
+if not hole_img_path:
+    hole_path = os.path.join(REPO_ROOT, "Fabric Defects Dataset", "hole")
+    hole_files = os.listdir(hole_path)
+    hole_img_path = os.path.join(hole_path, hole_files[0])
+
 with open(hole_img_path, "rb") as f:
     res = client.post("/api/predict", files={"file": ("hole.jpg", f, "image/jpeg")})
 data = res.json()

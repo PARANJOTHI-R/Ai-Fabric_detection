@@ -57,13 +57,16 @@ class InspectionTestSuite:
     # ── Test 1: Defect-free fabric ─────────────────────────────────────────────
     def test_1_defect_free_fabric(self):
         print("\n--- Test 1: Defect-free fabric ---")
-        df_folder = os.path.join(REPO_ROOT, "Fabric Defects Dataset", "defect free")
-        candidates = sorted(glob.glob(os.path.join(df_folder, "*.*")))
-        if not candidates:
-            self.record_result("Test 1 (Defect-Free)", False, "No defect-free images found")
-            return
-
-        img = cv2.imread(candidates[0])
+        test_data_clean = os.path.join(REPO_ROOT, "training", "test_data", "clean.jpg")
+        if os.path.exists(test_data_clean):
+            img = cv2.imread(test_data_clean)
+        else:
+            df_folder = os.path.join(REPO_ROOT, "Fabric Defects Dataset", "defect free")
+            candidates = sorted(glob.glob(os.path.join(df_folder, "*.*")))
+            if not candidates:
+                self.record_result("Test 1 (Defect-Free)", False, "No defect-free images found")
+                return
+            img = cv2.imread(candidates[0])
         yolo_raw = self.ms.predict(img)
         clf = self.cs.predict(img)
 
@@ -142,13 +145,17 @@ class InspectionTestSuite:
     def test_4_line_horizontal_vertical(self):
         print("\n--- Test 4: Line, horizontal, and vertical defects ---")
         for defect_type in ["lines", "horizontal", "Vertical"]:
-            folder = os.path.join(REPO_ROOT, "Fabric Defects Dataset", defect_type)
-            candidates = glob.glob(os.path.join(folder, "*.*"))
-            if not candidates:
-                self.record_result(f"Test 4 ({defect_type})", False, "No samples found")
-                continue
+            fixture_path = os.path.join(REPO_ROOT, "training", "test_data", f"{defect_type.lower()}.jpg")
+            if os.path.exists(fixture_path):
+                img = cv2.imread(fixture_path)
+            else:
+                folder = os.path.join(REPO_ROOT, "Fabric Defects Dataset", defect_type)
+                candidates = glob.glob(os.path.join(folder, "*.*"))
+                if not candidates:
+                    self.record_result(f"Test 4 ({defect_type})", False, "No samples found")
+                    continue
+                img = cv2.imread(candidates[0])
 
-            img = cv2.imread(candidates[0])
             yolo_raw = self.ms.predict(img)
             clf = self.cs.predict(img)
 
@@ -163,11 +170,16 @@ class InspectionTestSuite:
     # ── Test 5: Defect that YOLO misses but classifier rescues ─────────────────
     def test_5_yolo_misses_classifier_rescues(self):
         print("\n--- Test 5: YOLO misses defect, Classifier rescues ---")
-        # 20180531_140818.jpg from Fabric defects Images is a real image where YOLO detects nothing but classifier finds 'lines'
-        target_img = os.path.join(REPO_ROOT, "Fabric defects Images", "20180531_140818.jpg")
+        target_img = os.path.join(REPO_ROOT, "training", "test_data", "lines.jpg")
         if not os.path.exists(target_img):
-            # Fallback to an image from lines folder
-            target_img = glob.glob(os.path.join(REPO_ROOT, "Fabric Defects Dataset", "lines", "*.*"))[0]
+            target_img = os.path.join(REPO_ROOT, "Fabric defects Images", "20180531_140818.jpg")
+        if not os.path.exists(target_img):
+            fallback = glob.glob(os.path.join(REPO_ROOT, "Fabric Defects Dataset", "lines", "*.*"))
+            target_img = fallback[0] if fallback else None
+
+        if not target_img or not os.path.exists(target_img):
+            self.record_result("Test 5 (Classifier Rescue / YOLO Missed)", False, "Target sample not found")
+            return
 
         img = cv2.imread(target_img)
         yolo_raw = self.ms.predict(img)

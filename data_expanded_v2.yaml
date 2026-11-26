@@ -1,0 +1,14 @@
+# AI-Fabric-Defect-Detection Dataset V2 Configuration
+# Canonical 4-class defect detection configuration
+path: D:/AI-Fabric-Defect-Detection/AI-Fabric-Defect-Detection/data_expanded_v2/yolo_dataset_v2
+train: images/train
+val: images/val
+test: images/test
+
+names:
+  0: hole
+  1: objects
+  2: oil spot
+  3: thread error
+
+nc: 4

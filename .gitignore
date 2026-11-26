@@ -107,3 +107,32 @@ fabric_training_*.zip
 
 # Frontend dependencies (npm install regenerates)
 frontend/node_modules/
+# V2 classifier backup (keep only the active v2 in backend/models/)
+backend/models/fabric_classifier_original_backup.pth
+
+# data_expanded_v2 large regeneratable subdirectories
+data_expanded_v2/raw/
+data_expanded_v2/yolo_dataset_v2/
+data_expanded_v2/experiments/
+data_expanded_v2/scratch/
+
+# Classifier training dataset (download from Kaggle when needed)
+Fabric Defects Dataset/
+Fabric defects Images/
+
+# V1 datasets (superseded by V2)
+data_prepared_v1/
+data_prepared_v1_revised/
+
+# Root-level duplicate weights and old Ultralytics base weights
+yolov8s.pt
+yolov8n.pt
+fabric_classifier_best.pth
+
+# Colab handoff archives
+fabric_training_*.zip
+
+# results/ and old checkpoints (production weights are in backend/models/)
+results/
+baseline_checkpoints/
+validation/

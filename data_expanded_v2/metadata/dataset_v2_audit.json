@@ -1,0 +1,254 @@
+{
+  "audit_version": "2.0_negative_sample_integrity_final",
+  "audit_timestamp": "2026-11-01T21:45:00Z",
+  "reconciliation_summary": {
+    "aitex_box_reconciliation": {
+      "total_defective_panoramic_strips": 106,
+      "total_tiles_generated": 2119,
+      "total_defective_tiles": 193,
+      "total_bounding_boxes": 217,
+      "canonical_mapping_breakdown": {
+        "thread_error": 169,
+        "objects": 24,
+        "hole": 14,
+        "oil_spot": 1,
+        "held_out_crease": 9
+      },
+      "verification_sum": "169 + 24 + 14 + 1 + 9 = 217",
+      "per_code_breakdown": {
+        "002_broken_end": {
+          "strips": 9,
+          "tiles": 180,
+          "def_tiles": 13,
+          "boxes": 13,
+          "mapped_to": "thread error"
+        },
+        "006_broken_yarn": {
+          "strips": 8,
+          "tiles": 160,
+          "def_tiles": 10,
+          "boxes": 30,
+          "mapped_to": "thread error"
+        },
+        "010_broken_pick": {
+          "strips": 10,
+          "tiles": 200,
+          "def_tiles": 79,
+          "boxes": 80,
+          "mapped_to": "thread error"
+        },
+        "016_weft_curling": {
+          "strips": 3,
+          "tiles": 60,
+          "def_tiles": 8,
+          "boxes": 8,
+          "mapped_to": "thread error"
+        },
+        "019_fuzzyball": {
+          "strips": 39,
+          "tiles": 780,
+          "def_tiles": 24,
+          "boxes": 24,
+          "mapped_to": "objects"
+        },
+        "022_cut_selvage": {
+          "strips": 9,
+          "tiles": 180,
+          "def_tiles": 14,
+          "boxes": 14,
+          "mapped_to": "hole"
+        },
+        "023_crease": {
+          "strips": 5,
+          "tiles": 100,
+          "def_tiles": 9,
+          "boxes": 9,
+          "mapped_to": "held_out_crease"
+        },
+        "025_warp_ball": {
+          "strips": 6,
+          "tiles": 120,
+          "def_tiles": 0,
+          "boxes": 0,
+          "mapped_to": "objects (sub-threshold <25px)"
+        },
+        "027_knots": {
+          "strips": 1,
+          "tiles": 19,
+          "def_tiles": 1,
+          "boxes": 2,
+          "mapped_to": "thread error"
+        },
+        "029_contamination": {
+          "strips": 1,
+          "tiles": 20,
+          "def_tiles": 1,
+          "boxes": 1,
+          "mapped_to": "oil spot"
+        },
+        "030_nep": {
+          "strips": 14,
+          "tiles": 280,
+          "def_tiles": 16,
+          "boxes": 18,
+          "mapped_to": "thread error"
+        },
+        "036_weft_crack": {
+          "strips": 1,
+          "tiles": 20,
+          "def_tiles": 18,
+          "boxes": 18,
+          "mapped_to": "thread error"
+        }
+      }
+    },
+    "white_fabric_coverage_reconciliation": {
+      "c1_plain_uniform_light": {
+        "white_bright": 256,
+        "half_white_uniform": 313,
+        "total_white_and_half_white": 569,
+        "clean_samples": 205,
+        "defective_samples": 364,
+        "verification_sum": "205 + 364 = 569"
+      },
+      "c3_periodic_patterned_light": {
+        "light_patterned_ground": 482,
+        "half_white_textured": 208,
+        "half_white_uniform": 1,
+        "total_light_ground_patterned": 691,
+        "clean_samples": 197,
+        "defective_samples": 494,
+        "verification_sum": "197 + 494 = 691"
+      },
+      "combined_light_fabric": {
+        "total_light_images": 1260,
+        "total_clean_samples": 402,
+        "total_defective_samples": 858,
+        "verification_sum": "402 + 858 = 1260"
+      }
+    },
+    "global_unique_source_files": 5166,
+    "global_unique_visual_dhashes": 4795
+  },
+  "tilda_full": {
+    "total_images": 3254,
+    "unique_images": 3251,
+    "total_text_descriptions": 2822,
+    "clean_images": 1200,
+    "defective_images": 2054,
+    "catalog_images": 106,
+    "strictly_compatible_classification_images": 1949,
+    "unassigned_ambiguous_images": 1305,
+    "error_distribution": {
+      "e0": 400,
+      "e1": 400,
+      "e2": 349,
+      "e3": 400,
+      "e4": 400,
+      "e5": 399,
+      "e6": 400,
+      "e7": 400,
+      "catalog": 106
+    }
+  },
+  "tilda_obb": {
+    "total_unique_images": 1562,
+    "clean_images": 1,
+    "defective_images": 1561,
+    "total_obb_boxes_parsed": 1959,
+    "total_valid_horizontal_boxes": 1958,
+    "degenerate_zero_area_boxes": 1,
+    "raw_boxes_touching_or_outside_bounds": 803,
+    "canonical_yolo_box_counts": {
+      "hole": 544,
+      "objects": 441,
+      "oil spot": 449,
+      "thread error": 524
+    }
+  },
+  "grand_total_detection_boxes": {
+    "thread_error": 693,
+    "objects": 465,
+    "hole": 558,
+    "oil_spot": 450,
+    "held_out_crease": 9,
+    "total_valid_boxes": 2166,
+    "total_with_held_out": 2175
+  },
+  "negative_sample_integrity_audit": {
+    "status": "VERIFIED_COMPLETE",
+    "timestamp": "2026-11-01T22:05:00Z",
+    "total_samples_audited": 9755,
+    "pools_summary": {
+      "POOL_A_VERIFIED_CLEAN": {
+        "total": 4020,
+        "percentage": 41.21,
+        "components": {
+          "aitex_clean_tiles": 2820,
+          "tilda_full_clean_e0_e6_e7": 1200
+        },
+        "description": "Genuinely defect-free source material with verified zero defect history."
+      },
+      "POOL_B_POSITIVE_DETECTION": {
+        "total": 1745,
+        "percentage": 17.89,
+        "components": {
+          "aitex_defective_tiles": 184,
+          "tilda_obb_images": 1561
+        },
+        "canonical_boxes_total": 2166,
+        "description": "Valid canonical defect bounding boxes (hole, objects, oil spot, thread error)."
+      },
+      "POOL_C_EXCLUDED_HELDOUT": {
+        "total": 3990,
+        "percentage": 40.9,
+        "components": {
+          "aitex_quarantined_tiles": 1935,
+          "tilda_obb_empty_samples": 1,
+          "tilda_full_heldout_images": 2054
+        },
+        "description": "Quarantined ambiguous, sub-threshold, crease, or unannotated defect-roll samples."
+      }
+    },
+    "aitex_tiles_breakdown": {
+      "total_tiles": 4939,
+      "clean_strips_pool_a": 2820,
+      "positive_detection_pool_b": 184,
+      "excluded_pool_c": 1935,
+      "pool_c_composition": {
+        "subthreshold_defect_mask_filtered": 43,
+        "crease_defect_boxes_heldout": 9,
+        "crease_roll_background": 91,
+        "defective_roll_unannotated_background": 1772,
+        "missing_ground_truth_mask": 20
+      }
+    },
+    "code_025_warp_ball_investigation": {
+      "total_strips": 6,
+      "total_tiles": 120,
+      "masks_found": 5,
+      "masks_missing": 1,
+      "defect_dimensions": "3x4 to 6x5 pixels (12 to 28 px total)",
+      "contour_areas": "5.5 to 15.5 px (< 16 px noise gate)",
+      "yolo_boxes_generated": 0,
+      "failure_mechanism": "Contour area below min_area=16 px threshold in cv2.findContours",
+      "verdict": "All 120 tiles quarantined to Pool C; 0 allowed into Pool A clean negative pool",
+      "visual_artifacts": [
+        "data_expanded_v2/experiments/negative_sample_integrity/cs_aitex_code025_all_120_tiles_and_masks.jpg",
+        "data_expanded_v2/experiments/negative_sample_integrity/cs_aitex_code025_micro_defect_investigation.jpg"
+      ]
+    },
+    "code_023_crease_investigation": {
+      "total_strips": 5,
+      "total_tiles": 100,
+      "tiles_with_crease_boxes": 9,
+      "empty_tiles_from_crease_strips": 91,
+      "verdict": "All 100 tiles quarantined to Pool C (unsupported detector class)"
+    },
+    "artifacts_and_manifests": {
+      "partition_csv": "data_expanded_v2/metadata/sample_integrity_partition.csv",
+      "summary_json": "data_expanded_v2/metadata/sample_integrity_summary.json",
+      "documentation": "docs/negative_sample_integrity_report.md"
+    }
+  }
+}

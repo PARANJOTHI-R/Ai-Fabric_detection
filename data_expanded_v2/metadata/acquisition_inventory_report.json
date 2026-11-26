@@ -1,0 +1,94 @@
+{
+  "aitex_panoramic": {
+    "defective": {
+      "total_files": 106,
+      "image_files": 106,
+      "readable_images": 106,
+      "corrupt_images": 0,
+      "unique_images": 106,
+      "internal_duplicates": 0,
+      "top_dimensions": {
+        "4096x256": 105,
+        "3796x256": 1
+      }
+    },
+    "masks": {
+      "total_files": 107,
+      "image_files": 107,
+      "readable_images": 107,
+      "corrupt_images": 0,
+      "unique_images": 107,
+      "internal_duplicates": 0,
+      "top_dimensions": {
+        "4096x256": 106,
+        "3796x256": 1
+      }
+    },
+    "clean": {
+      "total_files": 141,
+      "image_files": 141,
+      "readable_images": 141,
+      "corrupt_images": 0,
+      "unique_images": 141,
+      "internal_duplicates": 0,
+      "top_dimensions": {
+        "4096x256": 141
+      }
+    }
+  },
+  "tilda_full": {
+    "total_files": 6084,
+    "image_files": 3254,
+    "readable_images": 3254,
+    "corrupt_images": 0,
+    "unique_images": 3251,
+    "internal_duplicates": 3,
+    "top_dimensions": {
+      "768x512": 3208,
+      "697x576": 4,
+      "706x584": 3,
+      "801x600": 3,
+      "705x584": 2
+    }
+  },
+  "aitex_tiles_256": {
+    "status": "VALIDATED",
+    "summary": {
+      "status": "SUCCESS",
+      "total_panoramic_images": 247,
+      "defective_panoramic": 106,
+      "clean_panoramic": 141,
+      "tile_size": 256,
+      "overlap_percentage": 20,
+      "stride_pixels": 205,
+      "tiles_per_panoramic": 20,
+      "total_tiles_generated": 4939,
+      "defective_tiles": 193,
+      "clean_negative_tiles": 4746,
+      "total_bounding_boxes": 217,
+      "boxes_by_class": {
+        "thread error": 217
+      },
+      "fabric_structure_distribution": {
+        "aitex_fabric_00": 27,
+        "aitex_fabric_01": 33,
+        "aitex_fabric_02": 58,
+        "aitex_fabric_03": 51,
+        "aitex_fabric_04": 30,
+        "aitex_fabric_06": 26,
+        "aitex_fabric_05": 21,
+        "aitex_fabric_08": 1
+      }
+    },
+    "actual_image_files": 4939,
+    "actual_label_files": 4939,
+    "defective_tiles": 193,
+    "clean_tiles": 4746,
+    "total_bounding_boxes": 217
+  },
+  "storage": {
+    "raw_mb": 2352.156576156616,
+    "experiments_mb": 600.0921401977539,
+    "total_v2_mb": 2952.24871635437
+  }
+}

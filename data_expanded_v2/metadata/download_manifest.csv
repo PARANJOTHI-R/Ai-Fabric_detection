@@ -1,0 +1,8 @@
+dataset_name,source_url,filename,expected_size,downloaded_size,checksum,status,extraction_status,image_count,error
+AITEX Fabric Image Database (AFID),https://www.aitex.es/wp-content/uploads/2019/07/Defect_images.7z,Defect_images.7z,77677465,77676758,2153ef691020ce0c6a0acaee2d1de76c75f0784a04b931706de7d5e1df7a1b63,DOWNLOADED_VERIFIED,EXTRACTED,106,
+AITEX Fabric Image Database (AFID),https://www.aitex.es/wp-content/uploads/2019/07/Mask_images.7z,Mask_images.7z,88311,88311,2d64486dbb5a2e1aa462b43c0f19e614af5aea6607c11d1a928e4ad9feb558d5,DOWNLOADED_VERIFIED,EXTRACTED,107,
+AITEX Fabric Image Database (AFID),https://www.aitex.es/wp-content/uploads/2019/07/NODefect_images.7z,NODefect_images.7z,98324480,98321827,4409ca615f069e0b92eaf1bd2058c8a37d9cb983f3aad205e7d69f30816f5664,DOWNLOADED_VERIFIED,EXTRACTED,141,
+TILDA Textile Texture Database (Freiburg Full),https://lmb.informatik.uni-freiburg.de/resources/datasets/tilda_CD1+CD2.zip,tilda_CD1+CD2.zip,824932745,824932745,205238f1fc16455f766198cb92d409d107cccca61f3d6a96d31c90ad1dbeb1c0,DOWNLOADED_VERIFIED,EXTRACTED,3254,
+TILDA-OBB (Oriented Bounding Boxes),https://data.mendeley.com/datasets/8y46pm2m6y/1,TILDA-OBB.zip,180000000,193352808,d01946342559accda2b73a1c270103ba1352bbb65064394b9920eb8e6d4779b1,DOWNLOADED_VERIFIED,EXTRACTED,3124,
+Alibaba Tianchi Fabric Defect Detection,https://tianchi.aliyun.com/competition/entrance/231748/introduction,tianchi_fabric_train.zip,18000000000,0,N/A,PENDING_MANUAL_DOWNLOAD,PENDING,0,Requires user login or browser acceptance
+LUSITANOv2 Line-Scan Fabric Defect Dataset,https://doi.org/10.5281/zenodo.22150068,LUSITANOv2_labels.tar.zst,468000,0,N/A,PENDING_MANUAL_DOWNLOAD,PENDING,0,Requires user login or browser acceptance

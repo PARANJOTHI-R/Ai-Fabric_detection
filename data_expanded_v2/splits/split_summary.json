@@ -1,0 +1,100 @@
+{
+  "split_version": "2.0_group_aware_stratified",
+  "target_percentages": {
+    "train": 80.0,
+    "val": 10.0,
+    "test": 10.0
+  },
+  "actual_percentages": {
+    "train": 78.65,
+    "val": 10.82,
+    "test": 10.54
+  },
+  "sample_counts": {
+    "total": 5723,
+    "train": 4501,
+    "val": 619,
+    "test": 603
+  },
+  "group_counts": {
+    "total": 268,
+    "train": 220,
+    "val": 23,
+    "test": 25
+  },
+  "clean_defect_breakdown": {
+    "train": {
+      "POOL_A_VERIFIED_CLEAN": 3359,
+      "POOL_B_POSITIVE_DETECTION": 1142
+    },
+    "val": {
+      "POOL_A_VERIFIED_CLEAN": 330,
+      "POOL_B_POSITIVE_DETECTION": 289
+    },
+    "test": {
+      "POOL_A_VERIFIED_CLEAN": 330,
+      "POOL_B_POSITIVE_DETECTION": 273
+    }
+  },
+  "canonical_bounding_boxes": {
+    "train": {
+      "hole": 353,
+      "objects": 348,
+      "oil spot": 170,
+      "thread error": 486
+    },
+    "val": {
+      "hole": 147,
+      "objects": 59,
+      "oil spot": 109,
+      "thread error": 118
+    },
+    "test": {
+      "hole": 57,
+      "objects": 58,
+      "oil spot": 125,
+      "thread error": 89
+    }
+  },
+  "fabric_substrate_breakdown": {
+    "train": {
+      "DARK_TEXTURED": 544,
+      "PATTERNED_STRIPED": 2454,
+      "WHITE_HALF_WHITE": 1503
+    },
+    "val": {
+      "DARK_TEXTURED": 50,
+      "PATTERNED_STRIPED": 325,
+      "WHITE_HALF_WHITE": 244
+    },
+    "test": {
+      "DARK_TEXTURED": 50,
+      "PATTERNED_STRIPED": 328,
+      "WHITE_HALF_WHITE": 225
+    }
+  },
+  "dataset_breakdown": {
+    "train": {
+      "aitex_tiled_256": 2579,
+      "tilda_full": 899,
+      "tilda_obb": 1023
+    },
+    "val": {
+      "aitex_tiled_256": 219,
+      "tilda_full": 150,
+      "tilda_obb": 250
+    },
+    "test": {
+      "aitex_tiled_256": 206,
+      "tilda_full": 150,
+      "tilda_obb": 247
+    }
+  },
+  "quarantined_samples": {
+    "total": 42,
+    "reasons": {
+      "conflicting_ground_truth_c2r3e0n50": 2,
+      "missing_specimen_provenance_tilda_obb_digit": 40
+    }
+  }
+}

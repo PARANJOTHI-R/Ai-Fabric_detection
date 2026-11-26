@@ -55,8 +55,11 @@ class ClassifierService:
 
     def _find_files(self):
         base = os.path.dirname(__file__)
+        v2_weights = os.path.join(base, "models", "fabric_classifier_v2_best.pth")
         weights = os.path.join(base, "models", "fabric_classifier_best.pth")
         classes_json = os.path.join(base, "models", "classifier_classes.json")
+        if os.path.exists(v2_weights):
+            return v2_weights, classes_json
         return weights, classes_json
 
     def _load(self):

@@ -1,0 +1,27 @@
+source_dataset,source_class_id,source_class_name,target_model,canonical_id,canonical_name,box_count,compatibility_status,mapping_action,justification
+TILDA-OBB,2,Hole,YOLO Detector,0,hole,332,COMPATIBLE,DIRECT_MAP,Direct physical and semantic match for punctured holes.
+TILDA-OBB,0,Cut,YOLO Detector,0,hole,212,COMPATIBLE_MERGED,MERGE_INTO_HOLE,TILDA Fehler e1 specification explicitly combines 'Löcher und Schnitte' (Holes and cuts). Linear cuts represent mechanical fiber structural penetrations.
+TILDA-OBB,1,Foreign Object,YOLO Detector,1,objects,441,COMPATIBLE,DIRECT_MAP,"Direct physical correspondence: foreign fibers, debris, fly, and lint on fabric surface."
+TILDA-OBB,3,Stain,YOLO Detector,2,oil spot,449,COMPATIBLE_TAXONOMY_ALIGNMENT,DIRECT_MAP,"TILDA Fehler e2 specification is 'Ölflecken und Farbfehler' (Oil spots and color defects). In detector taxonomy, oil spot represents localized discoloration flaw patches."
+TILDA-OBB,4,Thread Defect,YOLO Detector,3,thread error,524,COMPATIBLE,DIRECT_MAP,"Direct physical correspondence: missing threads, double threads, warp/weft misalignment (1 degenerate box dropped)."
+AITEX (Tiled),002,Broken end,YOLO Detector,3,thread error,13,COMPATIBLE,DIRECT_MAP,Yarn break along warp (9 strips, 13 defective tiles, 13 bounding boxes).
+AITEX (Tiled),006,Broken yarn,YOLO Detector,3,thread error,30,COMPATIBLE,DIRECT_MAP,Yarn structural break in weave (8 strips, 10 defective tiles, 30 bounding boxes).
+AITEX (Tiled),010,Broken pick,YOLO Detector,3,thread error,80,COMPATIBLE,DIRECT_MAP,Broken weft yarn pick (10 strips, 79 defective tiles, 80 bounding boxes).
+AITEX (Tiled),016,Weft curling,YOLO Detector,3,thread error,8,COMPATIBLE,DIRECT_MAP,Weft thread distortion/curling flaw (3 strips, 8 defective tiles, 8 bounding boxes).
+AITEX (Tiled),019,Fuzzyball,YOLO Detector,1,objects,24,TAXONOMY_REFINED,MAP_TO_OBJECTS,"AITEX code 019 represents entangled surface fiber balls/lint (39 strips, 24 defective tiles, 24 bounding boxes). Semantically matches 'objects' (lint/debris) rather than broken thread."
+AITEX (Tiled),022,Cut selvage,YOLO Detector,0,hole,14,COMPATIBLE_CUT,MAP_TO_HOLE,Edge cut/tear along fabric border (9 strips, 14 defective tiles, 14 bounding boxes). Structural material discontinuity analogous to cut/hole.
+AITEX (Tiled),023,Crease,YOLO Detector,N/A,UNASSIGNED_CREASE,9,INCOMPATIBLE_DETECTOR,HOLD_FOR_REVIEW,Creases represent folding wrinkles without structural tear (5 strips, 9 defective tiles, 9 bounding boxes). No matching class in 4-class detector.
+AITEX (Tiled),025,Warp ball,YOLO Detector,1,objects,0,TAXONOMY_REFINED,MAP_TO_OBJECTS,"Fiber accumulation ball (6 strips, 0 boxes). Ground-truth mask contours were sub-threshold (<25 pixels noise filter) resulting in 0 valid boxes."
+AITEX (Tiled),027,Knots,YOLO Detector,3,thread error,2,COMPATIBLE,DIRECT_MAP,Yarn knot flaw (1 strip, 1 defective tile, 2 bounding boxes).
+AITEX (Tiled),029,Contamination,YOLO Detector,2,oil spot,1,TAXONOMY_REFINED,MAP_TO_OIL_SPOT,Foreign liquid/dirt contamination spot (1 strip, 1 defective tile, 1 bounding box). Semantically matches oil spot / stain.
+AITEX (Tiled),030,Nep,YOLO Detector,3,thread error,18,COMPATIBLE,DIRECT_MAP,Small tight fiber knot/entanglement in yarn (14 strips, 16 defective tiles, 18 bounding boxes).
+AITEX (Tiled),036,Weft crack,YOLO Detector,3,thread error,18,COMPATIBLE,DIRECT_MAP,Crack/gap along weft pick (1 strip, 18 defective tiles, 18 bounding boxes).
+TILDA Full,e0,Keine Fehler im Gewebe,Classifier,1,defect free,N/A,COMPATIBLE,DIRECT_MAP,"Original reference defect-free fabric across plain, textured, patterned, and printed textiles (400 images)."
+TILDA Full,e6,Veränderte Beleuchtungsbedingungen,Classifier,1,defect free,N/A,COMPATIBLE_AUGMENTATION,MAP_CLEAN_ILLUMINATION,Clean fabric under varied industrial illumination. Eliminates illumination false alarms (400 images).
+TILDA Full,e7,Affine Verzerrungen (Kameraverkippung),Classifier,1,defect free,N/A,COMPATIBLE_AUGMENTATION,MAP_CLEAN_GEOMETRY,Clean fabric under camera tilt/perspective variations. Crucial for phone-camera inspection robustness (400 images).
+TILDA Full,e1,Löcher und Schnitte,Classifier,2,hole,N/A,COMPATIBLE,DIRECT_MAP,Mechanical puncture and cut defects (400 images).
+TILDA Full,e2,Ölflecken und Farbfehler,Classifier,5,stain,N/A,COMPATIBLE,DIRECT_MAP,Oil spots and color contamination (349 images).
+TILDA Full,e3,Fadenfehler,Classifier,N/A,UNASSIGNED_THREAD,N/A,AMBIGUOUS_CLASSIFIER_DIRECTIONALITY,HOLD_FOR_REVIEW,"TILDA e3 contains thread defects (400 images) but lacks per-sample directionality labels ('horizontal' vs 'Vertical' vs 'lines'). Held out to prevent mislabeling."
+TILDA Full,e4,Fremdkörper auf dem Gewebe (Flug),Classifier,N/A,UNASSIGNED_OBJECTS,N/A,INCOMPATIBLE_CLASSIFIER,HOLD_FOR_REVIEW,"Existing 6-class classifier lacks an 'objects' class (400 images). Retained for detector training; withheld from classifier until taxonomy expansion."
+TILDA Full,e5,Falten im Gewebe,Classifier,N/A,UNASSIGNED_CREASE,N/A,INCOMPATIBLE_CLASSIFIER,HOLD_FOR_REVIEW,"Creases are mechanical wrinkle deformations without tear (399 images), not holes, stains, or yarn alignment lines. Withheld from 6-class classifier."
+AITEX (Tiled),NODefect,Clean Negative Tiles,Classifier,1,defect free,N/A,COMPATIBLE,DIRECT_MAP,"Defect-free background patches (4,746 tiles across 7 fabric structures)."

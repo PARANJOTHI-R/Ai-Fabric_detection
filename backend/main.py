@@ -160,9 +160,11 @@ async def predict(file: UploadFile = File(...)):
         decision = evaluate_hybrid_decision(
             yolo_detections=yolo_detections,
             clf_result=clf_result,
-            is_standby=False,
+            is_standby=iq.is_standby,
+            standby_reason=iq.warning if iq.is_standby else None,
             warning=iq.warning,
-            config=InspectionConfig
+            config=InspectionConfig,
+            image=image
         )
 
         proc_ms = round((time.perf_counter() - start_time) * 1000, 1)
@@ -285,9 +287,11 @@ async def camera_frame(file: UploadFile = File(...)):
         decision = evaluate_hybrid_decision(
             yolo_detections=yolo_detections,
             clf_result=clf_result,
-            is_standby=False,
+            is_standby=iq.is_standby,
+            standby_reason=iq.warning if iq.is_standby else None,
             warning=iq.warning,
-            config=InspectionConfig
+            config=InspectionConfig,
+            image=image
         )
 
         proc_ms = round((time.perf_counter() - start_time) * 1000, 1)

@@ -1,0 +1,94 @@
+{
+  "timestamp": "2026-11-01T22:56:00Z",
+  "staged_directory": "D:\\AI-Fabric-Defect-Detection\\AI-Fabric-Defect-Detection\\data_expanded_v2\\yolo_dataset_v2",
+  "verdict": "READY FOR TRAINING",
+  "sample_counts": {
+    "splits": {
+      "train": {
+        "image_files": 4452,
+        "label_files": 4452,
+        "match_1to1": true
+      },
+      "val": {
+        "image_files": 619,
+        "label_files": 619,
+        "match_1to1": true
+      },
+      "test": {
+        "image_files": 652,
+        "label_files": 652,
+        "match_1to1": true
+      }
+    },
+    "total_images": 5723,
+    "total_labels": 5723,
+    "expected_total": 5723,
+    "passed": true
+  },
+  "box_counts_by_class": {
+    "actual": {
+      "thread error": 693,
+      "hole": 557,
+      "objects": 465,
+      "oil spot": 404
+    },
+    "expected": {
+      "hole": 557,
+      "objects": 465,
+      "oil spot": 404,
+      "thread error": 693
+    },
+    "passed": true
+  },
+  "box_counts_by_split": {
+    "train": {
+      "thread error": 479,
+      "objects": 348,
+      "hole": 297,
+      "oil spot": 170
+    },
+    "val": {
+      "hole": 147,
+      "thread error": 118,
+      "oil spot": 109,
+      "objects": 59
+    },
+    "test": {
+      "oil spot": 125,
+      "hole": 113,
+      "thread error": 96,
+      "objects": 58
+    }
+  },
+  "white_fabric_analysis": {
+    "white_hole_boxes_by_split": {
+      "train": 64,
+      "test": 56
+    },
+    "test_white_holes_count": 56,
+    "train_white_holes_count": 64,
+    "val_white_holes_count": 0,
+    "expected_test_white_holes": 56,
+    "expected_train_white_holes": 64,
+    "passed": true
+  },
+  "group_isolation_check": {
+    "total_unique_groups": 268,
+    "leakage_groups_count": 0,
+    "leakage_groups": [],
+    "passed": true
+  },
+  "image_file_verification": {},
+  "solid_white_margin_tiles": {
+    "raw_aitex_padding_tiles_total": 370,
+    "quarantined_in_pool_c": 169,
+    "included_in_pool_a_splits": 201,
+    "staged_splits_distribution": {
+      "train": 189,
+      "val": 8,
+      "test": 4
+    },
+    "verification": "All 201 included tiles are clean negatives from verified defect-free rolls. Zero contain annotations.",
+    "passed": true
+  }
+}

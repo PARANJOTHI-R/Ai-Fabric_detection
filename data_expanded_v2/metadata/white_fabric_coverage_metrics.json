@@ -1,0 +1,41 @@
+{
+  "c1_plain_uniform": {
+    "total_images": 803,
+    "white_bright": 256,
+    "half_white": 313,
+    "medium_grey": 231,
+    "total_white_and_half_white": 569,
+    "clean_count": 205,
+    "defective_count": 364,
+    "defects_by_error": {
+      "unknown": 3,
+      "e1": 100,
+      "e2": 100,
+      "e3": 60,
+      "e4": 51,
+      "e5": 50
+    }
+  },
+  "c3_periodic_patterned": {
+    "total_images": 805,
+    "light_patterned_ground": 482,
+    "half_white_textured": 208,
+    "medium_dark": 114,
+    "total_white_ground_patterned": 691,
+    "clean_count": 197,
+    "defective_count": 494,
+    "defects_by_error": {
+      "unknown": 5,
+      "e1": 100,
+      "e2": 100,
+      "e3": 99,
+      "e4": 100,
+      "e5": 90
+    }
+  },
+  "combined_target_coverage": {
+    "total_white_and_light_images": 1260,
+    "total_clean": 402,
+    "total_defective": 858
+  }
+}

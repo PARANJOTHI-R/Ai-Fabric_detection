@@ -78,8 +78,11 @@ def assess_image_quality(
     sharpness = float(cv2.Laplacian(small_gray, cv2.CV_64F).var())
 
     # Check for dark / standby feed (e.g. covered camera lens or offline frame)
-    # A frame is standby if it is truly dark (mean < 15) or extremely dim with no texture (mean < 30 and var < 5) or all-zero
-    is_standby = (mean_val < config.DARK_MEAN_THRESHOLD) or (mean_val < 30.0 and var_val < 5.0) or (var_val == 0.0)
+    # Evaluated candidate to prevent dark but textured fabric images from being incorrectly classified as STANDBY:
+    is_standby = (
+        (mean_val < 5.0 and var_val < 5.0)
+        or var_val == 0.0
+    )
 
     warning = None
     if is_standby:

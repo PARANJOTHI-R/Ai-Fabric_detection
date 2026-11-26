@@ -1,0 +1,45 @@
+{
+  "audit_version": "v2_final_negative_integrity",
+  "total_samples": 9755,
+  "pool_totals": {
+    "POOL_A_VERIFIED_CLEAN": 4020,
+    "POOL_B_POSITIVE_DETECTION": 1745,
+    "POOL_C_EXCLUDED_HELDOUT": 3990
+  },
+  "by_dataset": {
+    "aitex_tiled_256": {
+      "POOL_A_VERIFIED_CLEAN": 2820,
+      "POOL_B_POSITIVE_DETECTION": 184,
+      "POOL_C_EXCLUDED_HELDOUT": 1935
+    },
+    "tilda_obb": {
+      "POOL_B_POSITIVE_DETECTION": 1561,
+      "POOL_C_EXCLUDED_HELDOUT": 1
+    },
+    "tilda_full": {
+      "POOL_A_VERIFIED_CLEAN": 1200,
+      "POOL_C_EXCLUDED_HELDOUT": 2054
+    }
+  },
+  "aitex_tiles_summary": {
+    "total_tiles": 4939,
+    "pool_a_clean_negatives": 2820,
+    "pool_b_positive_detection": 184,
+    "pool_c_excluded_heldout": 1935,
+    "pool_c_subthreshold_mask_filtered": 43,
+    "pool_c_crease_heldout": 9,
+    "pool_c_crease_roll_background": 91,
+    "pool_c_defective_roll_unannotated_bg": 1772,
+    "pool_c_missing_mask": 20
+  },
+  "pool_c_exclusions": {
+    "CATALOG_OVERVIEW_REFERENCE_PLATE": 106,
+    "DEFECTIVE_ROLL_UNANNOTATED_BACKGROUND": 1772,
+    "EXCLUDED_CREASE_ROLL_BACKGROUND": 91,
+    "MISSING_SOURCE_GROUND_TRUTH_MASK": 20,
+    "SUBTHRESHOLD_DEFECT_MASK_FILTERED": 43,
+    "UNSUPPORTED_DEFECT_CLASS_CREASE": 9,
+    "WHOLE_IMAGE_DEFECT_NO_YOLO_BOXES": 1948,
+    "ZERO_BOX_DEFECT_SAMPLE_EMPTY_OBB": 1
+  }
+}

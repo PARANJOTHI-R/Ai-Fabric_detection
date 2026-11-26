@@ -1,0 +1,71 @@
+{
+  "audit_timestamp": "2026-11-01T22:45:00Z",
+  "total_bounding_boxes": 2119,
+  "total_discrepant_boxes": 39,
+  "total_matching_boxes": 2080,
+  "root_cause": "In scripts/process_aitex_tiles.py, AITEX_DEFECT_MAP contained explicit mappings only for codes 002, 003, 005, 006, 007, 009, 010, 011. Codes 019 (Fuzzyball), 022 (Cut selvage), and 029 (Contamination) fell back to default class ID 3 ('thread error'). Although the Phase 2/3 metadata correctly classified them into canonical classes (0: hole, 1: objects, 2: oil spot), the physical label files in data_expanded_v2/experiments/aitex_tiled_256/labels/ retained the legacy class ID 3 written during the original tiling experiment.",
+  "discrepancy_by_code": {
+    "019": {
+      "defect_description": "Fuzzyball",
+      "expected_class": "objects",
+      "expected_id": 1,
+      "written_id_on_disk": 3,
+      "written_class_on_disk": "thread error",
+      "box_count": 24,
+      "split_distribution": {
+        "train": 14,
+        "val": 4,
+        "test": 6
+      }
+    },
+    "022": {
+      "defect_description": "Cut selvage",
+      "expected_class": "hole",
+      "expected_id": 0,
+      "written_id_on_disk": 3,
+      "written_class_on_disk": "thread error",
+      "box_count": 14,
+      "split_distribution": {
+        "train": 8,
+        "val": 2,
+        "test": 4
+      }
+    },
+    "029": {
+      "defect_description": "Contamination",
+      "expected_class": "oil spot",
+      "expected_id": 2,
+      "written_id_on_disk": 3,
+      "written_class_on_disk": "thread error",
+      "box_count": 1,
+      "split_distribution": {
+        "train": 0,
+        "val": 0,
+        "test": 1
+      }
+    }
+  },
+  "comparison_table": {
+    "metadata_phase3_expected": {
+      "hole": 557,
+      "objects": 465,
+      "oil_spot": 404,
+      "thread_error": 693,
+      "total": 2119
+    },
+    "disk_actual_labels": {
+      "hole": 543,
+      "objects": 441,
+      "oil_spot": 403,
+      "thread_error": 732,
+      "total": 2119
+    },
+    "delta_disk_minus_expected": {
+      "hole": -14,
+      "objects": -24,
+      "oil_spot": -1,
+      "thread_error": 39,
+      "total": 0
+    }
+  }
+}
